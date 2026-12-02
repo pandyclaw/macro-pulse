@@ -25,7 +25,7 @@ SERIES = {
     "FEDFUNDS": "Fed Funds Rate",
     "T10Y2Y": "10Y-2Y Spread",
     "T10Y3M": "10Y-3M Spread",
-    "NAPMNI": "ISM Manufacturing",
+    "MANEMP": "Manufacturing Employment",
     "HOUST": "Housing Starts",
     "RSAFS": "Retail Sales",
     "UMCSENT": "Consumer Sentiment",

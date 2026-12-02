@@ -104,18 +104,21 @@ def classify_regime() -> RegimeAssessment:
     else:
         unemp_signal = 0.0
 
-    # 3. ISM Manufacturing signal
-    ism_values = _get_recent_values(conn, "NAPMNI", 3)
-    ism_value = ism_values[0] if ism_values else None
-    if ism_value is not None:
-        if ism_value >= 55:
-            ism_signal = 1.0  # Strong expansion
-        elif ism_value >= 50:
-            ism_signal = 0.5  # Mild expansion
-        elif ism_value >= 45:
-            ism_signal = -0.5  # Mild contraction
+    # 3. Manufacturing employment signal (proxy for ISM)
+    mfg_values = _get_recent_values(conn, "MANEMP", 6)
+    ism_value = mfg_values[0] if mfg_values else None
+    if len(mfg_values) >= 3:
+        recent = sum(mfg_values[:3]) / 3
+        older = sum(mfg_values[3:]) / max(len(mfg_values[3:]), 1)
+        mfg_delta = (recent - older) / older * 100 if older != 0 else 0
+        if mfg_delta > 1:
+            ism_signal = 1.0  # Growing
+        elif mfg_delta > 0:
+            ism_signal = 0.5  # Stable
+        elif mfg_delta > -1:
+            ism_signal = -0.5  # Declining
         else:
-            ism_signal = -1.0  # Deep contraction
+            ism_signal = -1.0  # Contracting
     else:
         ism_signal = 0.0
 
